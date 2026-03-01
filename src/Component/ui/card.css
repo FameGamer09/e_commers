@@ -1,0 +1,183 @@
+/* Layout & Centering */
+.trendy-section {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 24px;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+/* Tabs */
+.filter-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.tab-item {
+    background: none;
+    border: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: #888;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+.tab-item.active {
+    color: #000;
+    border-bottom: 2px solid #000;
+}
+
+/* THE GRID FIX (4x4) */
+.trendy-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 items per row on Desktop */
+    gap: 30px 20px;
+    justify-items: center;
+}
+
+/* Individual Card Styling */
+.product-card {
+    width: 100%;
+    text-align: left;
+}
+
+.product-image-slot {
+    background: #f0f0f0;
+    aspect-ratio: 3/4; /* Maintains the rectangle shape from picture */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border: 1px solid #eee;
+    margin-bottom: 10px;
+}
+
+.heart-icon {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 18px;
+    color: #888;
+    cursor: pointer;
+}
+
+.cat-label {
+    font-size: 11px;
+    color: #999;
+}
+
+.rating-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 5px;
+}
+
+.stars {
+    color: #333;
+    font-size: 10px;
+}
+
+.rev-text {
+    font-size: 10px;
+    color: #aaa;
+}
+
+.price-tag {
+    font-weight: 700;
+    font-size: 15px;
+    margin-top: 5px;
+}
+
+.view-more-btn {
+    margin-top: 40px;
+    background: #555;
+    color: #fff;
+    padding: 12px 35px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* ADAPTABLE DESIGN (RESPONSIVE) */
+@media (max-width: 1024px) {
+    .trendy-grid {
+        grid-template-columns: repeat(3, 1fr); /* 3 per row on Laptops */
+    }
+}
+
+@media (max-width: 768px) {
+    .trendy-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 per row on Tablets */
+    }
+}
+
+@media (max-width: 480px) {
+    .trendy-grid {
+        grid-template-columns: 1fr; /* 1 per row on Phones */
+    }
+}
+/* Container for the image slot */
+.product-image-slot {
+    background: #f0f0f0;
+    aspect-ratio: 3/4;
+    position: relative;
+    overflow: hidden; /* Keeps the floating image inside the box */
+    border: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px; /* Gives a 3D feel to the float */
+}
+
+/* The actual floating element */
+.floating-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.1s ease-out; /* Smooth movement */
+    
+    /* This calculates the movement based on mouse position */
+    transform: 
+        translateX(calc(var(--x) * 30px)) 
+        translateY(calc(var(--y) * 30px))
+        rotateX(calc(var(--y) * -10deg))
+        rotateY(calc(var(--x) * 10deg));
+}
+
+.product-img {
+    width: 110%; /* Slightly larger so it doesn't show edges when moving */
+    height: 110%;
+    object-fit: cover;
+}
+
+/* Redraw the placeholder X to move with the float */
+.placeholder-x {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.placeholder-x::before, .placeholder-x::after {
+    content: '';
+    position: absolute;
+    width: 150%;
+    height: 1px;
+    background: #bbb;
+    top: 50%;
+    left: -25%;
+}
+
+.placeholder-x::before { transform: rotate(45deg); }
+.placeholder-x::after { transform: rotate(-45deg); }

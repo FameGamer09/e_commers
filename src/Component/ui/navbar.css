@@ -1,0 +1,125 @@
+.navbar {
+    width: 100%;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+    padding: 15px 0;
+}
+
+.navbar-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.logo-placeholder {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #333;
+    position: relative;
+}
+
+/* Creating the "X" inside the logo box from your image */
+.logo-placeholder::before, .logo-placeholder::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 1px;
+    background: #333;
+    top: 50%;
+}
+.logo-placeholder::before { transform: rotate(45deg); }
+.logo-placeholder::after { transform: rotate(-45deg); }
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #000;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    position: relative;
+    padding: 5px;
+}
+
+.cart-count {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    background: #000;
+    color: #fff;
+    font-size: 10px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width: 768px) {
+    .nav-menu { display: none; }
+}
+.navbar {
+    width: 100%;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+    padding: 10px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5%;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+/* Responsive adjustments for Tablets/Phones */
+@media (max-width: 1024px) {
+    .nav-menu { gap: 15px; }
+    .nav-menu a { font-size: 11px; }
+}
+
+@media (max-width: 768px) {
+    .nav-menu {
+        display: none; /* Usually replaced by a hamburger menu in JS */
+    }
+    .nav-logo .logo-placeholder {
+        width: 30px;
+        height: 30px;
+    }
+}

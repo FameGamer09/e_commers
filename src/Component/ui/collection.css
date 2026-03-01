@@ -1,0 +1,96 @@
+.collection-grid {
+    display: grid;
+    grid-template-areas: 
+        "women men"
+        "women kids"; /* Ito ang layout sa picture mo */
+    grid-template-columns: 1.2fr 1fr; /* Mas malapad yung kaliwa */
+    grid-template-rows: 320px 320px; /* Matangkad na boxes para sa professional look */
+    gap: 30px; /* Malinis na spacing */
+    max-width: 1200px;
+    margin: 80px auto;
+    padding: 0 20px;
+}
+
+/* Pag-assign ng bawat box sa grid area */
+.large-card { grid-area: women; height: 100%; }
+.horizontal-card { grid-area: men; }
+.square-card { grid-area: kids; }
+
+.collection-item {
+    position: relative;
+    background: #f8f8f8;
+    overflow: hidden;
+    border: 1px solid #eee;
+    transition: all 0.4s ease;
+}
+
+/* Floating Text Overlay - Para magmukhang professional catalog */
+.collection-text {
+    position: absolute;
+    bottom: 40px;
+    left: 40px;
+    z-index: 10;
+}
+
+.collection-text h2 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #000;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+}
+
+.collection-btn {
+    background: none;
+    border: none;
+    border-bottom: 2px solid #000; /* Underline style para sa formal look */
+    color: #000;
+    padding: 5px 0;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.collection-btn:hover {
+    color: #ff4d4d;
+    border-color: #ff4d4d;
+}
+
+/* Image Handling */
+.collection-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Pinaka-importante: hindi stretch ang image */
+    transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.collection-item:hover .collection-img {
+    transform: scale(1.1); /* Smooth zoom effect */
+}
+
+/* Black Overlay para mabasa ang text */
+.collection-item::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.2), transparent);
+}
+
+/* Responsive Fix */
+@media (max-width: 768px) {
+    .collection-grid {
+        grid-template-areas: 
+            "women"
+            "men"
+            "kids";
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+    }
+    .collection-item { height: 400px; }
+}
